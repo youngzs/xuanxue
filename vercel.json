@@ -3,6 +3,10 @@
   "installCommand": "echo skip",
   "buildCommand": "sh vercel-build.sh",
   "outputDirectory": "site",
+  "functions": {
+    "api/feed.js": { "includeFiles": "feed-data/**" }
+  },
+  "rewrites": [{ "source": "/feed.xml", "destination": "/api/feed" }],
   "headers": [
     {
       "source": "/gua/lib/(.*)",

@@ -22,7 +22,7 @@
 </nav>
 </section>
 <div class="shelf">
-<nav class="cats" aria-label="典籍分类">{% for c in cats %}<a href="#{{ c.id }}">{{ c.name }}</a>{% endfor %}</nav>
+<nav class="cats" aria-label="典籍分类">{% for c in cats %}<a href="#{{ c.id }}">{{ c.name }}</a>{% endfor %}<a href="{{ 'rss/'|url }}">RSS 每日一篇</a></nav>
 {% for c in cats %}
 <section class="cat" id="{{ c.id }}">
 <h2>{{ c.name }}</h2>

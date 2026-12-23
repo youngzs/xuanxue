@@ -3,13 +3,16 @@
 - 书的分类和显示名只在 mkdocs.yml 的 nav 里维护，首页据此生成。
 - 每本书的章节列表直接取自文件夹，按文件名排序。
 - 构建结束后写出 search/titles.json（标题搜索），并用 Pagefind 建全文索引。
+- 同时把适合推送的篇章写到 feed-data/，供 api/feed.js 生成 RSS。
 """
 import json
 import logging
 import os
 import re
+import shutil
 import subprocess
 import sys
+from urllib.parse import urljoin
 
 log = logging.getLogger("mkdocs.hooks.site")
 
@@ -24,6 +27,9 @@ TOOLS = {
     "人相": ("face", "试试面相", "上传照片或描述五官，对照相法来看。"),
 }
 CN = {c: "%02d" % i for i, c in enumerate("一二三四五六七八九十", 1)}
+
+# RSS 只推送正文长度合适的篇章：太短的没内容，太长的不适合在阅读器里看
+FEED_CHARS = (200, 12000)
 
 state = {"command": "build"}
 
@@ -110,6 +116,18 @@ def on_page_markdown(markdown, page, config, files):
     return markdown
 
 
+def on_page_content(html, page, config, files):
+    hit = state["by_uri"].get(page.file.src_uri)
+    if hit and state["command"] != "serve":
+        size = len(re.sub(r"<[^>]+>|\s", "", html))
+        if FEED_CHARS[0] <= size <= FEED_CHARS[1] and not re.search("目录|索引", hit[1]["title"]):
+            html_abs = re.sub(r'(\s(?:href|src)=")([^"]*)', lambda m: m[1] + urljoin(page.canonical_url, m[2]), html)
+            # XML 不允许控制字符
+            hit[1]["feed"] = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]", "", html_abs)
+            hit[1]["desc"] = page.meta["description"]
+    return html
+
+
 def on_page_context(context, page, config, nav):
     context["cats"] = state["cats"]
     context["totals"] = {"books": len(state["books"]), "chapters": len(state["by_uri"])}
@@ -135,6 +153,28 @@ def on_post_page(output, page, config):
     return re.sub(r"\n\s*\n+", "\n", output)
 
 
+def write_feed_data(config):
+    out = os.path.join(os.path.dirname(config["config_file_path"]), "feed-data")
+    shutil.rmtree(out, ignore_errors=True)
+    os.makedirs(out)
+    books, n = [], 0
+    for b in state["books"].values():
+        chapters = []
+        for c in b["chapters"]:
+            if "feed" not in c:
+                continue
+            n += 1
+            chapters.append({"id": n, "title": c["title"], "desc": c["desc"],
+                             "url": urljoin(config["site_url"], c["file"].url)})
+            with open(os.path.join(out, "%d.html" % n), "w", encoding="utf-8") as f:
+                f.write(c["feed"])
+        if chapters:
+            books.append({"name": b["name"], "cat": b["cat"]["name"],
+                          "url": urljoin(config["site_url"], b["index"].url), "chapters": chapters})
+    with open(os.path.join(out, "index.json"), "w", encoding="utf-8") as f:
+        json.dump({"site": config["site_name"], "url": config["site_url"], "books": books}, f, ensure_ascii=False)
+
+
 def on_post_build(config):
     site = config["site_dir"]
     books = list(state["books"].values())
@@ -149,6 +189,7 @@ def on_post_build(config):
     if state["command"] == "serve":
         log.info("本地预览不建全文索引，只能搜标题；mkdocs build 会建")
         return
+    write_feed_data(config)
     try:
         subprocess.run([sys.executable, "-m", "pagefind", "--site", site, "--quiet"], check=True)
     except (OSError, subprocess.CalledProcessError) as e:
