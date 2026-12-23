@@ -1,0 +1,34 @@
+<section class="hero">
+<div class="hero-in">
+<div class="ask">
+<h1>心诚则灵</h1>
+<p>写下想问的事，摇六次铜钱成一卦。想知道它从何而来，下面 {{ totals.books }} 部典籍、{{ totals.chapters }} 篇原文任你翻看。</p>
+<form id="cast">
+<label for="cq">所问之事</label>
+<div class="row"><input id="cq" maxlength="300" placeholder="例如：明年换工作顺利吗？" autocomplete="off"><button class="btn" id="cb">摇一卦</button></div>
+</form>
+</div>
+<div class="gua" id="gua">
+<div class="lines" id="lines" role="img" aria-label="卦象：地天泰">
+{% for i in range(6) %}<i class="{{ 'yin' if i < 3 else 'yang' }}"></i>{% endfor %}
+</div>
+<div class="gtext" aria-live="polite"><b id="gn">地天泰</b><p id="gt">泰，小往大来，吉亨。</p><a id="gl" class="more" href="{{ 'gua/'|url }}" hidden>看六爻排盘与解读</a></div>
+</div>
+</div>
+<nav class="modes" aria-label="观象问卦的门类">
+{% for k, n, d in [('yj','周易','三种起卦，排六爻'),('bazi','八字','四柱、十神、大运'),('ziwei','紫微','十二宫星盘'),('qimen','奇门','时家九宫盘'),('fs','八宅','八方游年吉凶'),('xk','玄空','运盘与流年飞星'),('cezi','测字','写一个字来问'),('face','面相','照片或文字描述')] %}
+<a href="{{ 'gua/'|url }}#{{ k }}"><b>{{ n }}</b><span>{{ d }}</span></a>
+{% endfor %}
+</nav>
+</section>
+<div class="shelf">
+<nav class="cats" aria-label="典籍分类">{% for c in cats %}<a href="#{{ c.id }}">{{ c.name }}</a>{% endfor %}</nav>
+{% for c in cats %}
+<section class="cat" id="{{ c.id }}">
+<h2>{{ c.name }}</h2>
+<ul>
+{% for b in c.books %}<li><a href="{{ b.index.url|url }}">{{ b.name }}</a><span>{{ b.chapters|length }}</span></li>
+{% endfor %}</ul>
+</section>
+{% endfor %}
+</div>

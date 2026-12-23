@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block head %}{% if page.is_homepage %}<link rel="preload" href="{{ 'font/song.woff2'|url }}" as="font" type="font/woff2" crossorigin>
+<script defer src="{{ 'js/home.js'|url }}"></script>{% elif chapter %}
+{% if prev_chapter %}<link rel="prev" href="{{ prev_chapter.file.url|url }}">{% endif %}
+{% if next_chapter %}<link rel="next" href="{{ next_chapter.file.url|url }}">{% endif %}{% endif %}{% endblock %}
+{% block main %}
+{% if page.is_homepage %}{% include "home.html" %}
+{% elif chapter %}
+<div class="read">
+<nav class="crumb" aria-label="位置"><a href="{{ '.'|url }}#{{ book.cat.id }}">{{ book.cat.name }}</a><a href="{{ book.index.url|url }}">{{ book.name }}</a><span>{{ position[0] }} / {{ position[1] }}</span><button type="button" data-size-toggle>字号</button></nav>
+<article data-pagefind-body>
+<h1 data-pagefind-meta="title" data-pagefind-ignore>{{ page.title }}</h1>
+<span hidden data-pagefind-meta="book" data-pagefind-ignore>{{ book.name }}</span>
+{{ page.content }}
+</article>
+<nav class="pn" aria-label="翻页">
+{% if prev_chapter %}<a href="{{ prev_chapter.file.url|url }}"><small>上一篇</small>{{ prev_chapter.short }}</a>{% else %}<a href="{{ book.index.url|url }}"><small>返回</small>{{ book.name }}目录</a>{% endif %}
+{% if next_chapter %}<a class="nx" href="{{ next_chapter.file.url|url }}"><small>下一篇</small>{{ next_chapter.short }}</a>{% else %}<a class="nx" href="{{ book.index.url|url }}"><small>已是末篇</small>{{ book.name }}目录</a>{% endif %}
+</nav>
+{% include "toolcard.html" %}
+</div>
+{% elif book %}
+<div class="bookpage">
+<nav class="crumb" aria-label="位置"><a href="{{ '.'|url }}#{{ book.cat.id }}">{{ book.cat.name }}</a>{% if page.title != book.name %}<a href="{{ book.index.url|url }}">{{ book.name }}</a>{% endif %}</nav>
+<h1>{{ page.title }}</h1>
+{% set first = groups[0].chapters[0] %}
+<p class="lead">共 {{ groups|map(attribute='chapters')|map('length')|sum }} 篇 <a href="{{ first.file.url|url }}">从头读起</a></p>
+{% include "toolcard.html" %}
+{% for g in groups %}
+{% if g.name and groups|length > 1 %}<h2>{{ g.name }}</h2>{% endif %}
+<ol class="chapters">
+{% for c in g.chapters %}<li><a href="{{ c.file.url|url }}">{{ c.short }}</a></li>
+{% endfor %}</ol>
+{% endfor %}
+</div>
+{% else %}<div class="read"><article><h1>{{ page.title }}</h1>{{ page.content }}</article></div>{% endif %}
+{% endblock %}

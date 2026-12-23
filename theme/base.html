@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{%- set desc = (page and page.meta.description) or config.site_description %}
+<title>{% if page and not page.is_homepage %}{{ page.title }}{% if chapter %} · {{ book.name }}{% endif %} · {% endif %}{{ config.site_name }}</title>
+<meta name="description" content="{{ desc|e }}">
+{% if page and page.canonical_url %}<link rel="canonical" href="{{ page.canonical_url }}">{% endif %}
+<meta property="og:title" content="{{ (page.title if page and not page.is_homepage else config.site_name)|e }}">
+<meta property="og:description" content="{{ desc|e }}">
+<meta name="theme-color" content="#0b0f0e">
+<link rel="icon" href="{{ 'assets/images/favicon.png'|url }}">
+<script>try{var d=document.documentElement,t=localStorage.getItem('xx-theme'),z=localStorage.getItem('xx-size');t&&(d.dataset.theme=t);z&&(d.dataset.size=z)}catch(e){}</script>
+<link rel="stylesheet" href="{{ 'css/site.css'|url }}">
+<script defer src="{{ 'js/site.js'|url }}"></script>
+{% block head %}{% endblock %}
+</head>
+<body data-base="{{ base_url }}">
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+<a class="brand" href="{{ nav.homepage.url|url if nav and nav.homepage else base_url }}"><i aria-hidden="true">玄</i><b>玄学宝典</b></a>
+<button class="find" type="button" data-search><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg><span>搜书名、篇名或正文</span></button>
+<button class="icon" type="button" data-theme-toggle aria-label="切换深浅色"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+<a class="cta" href="{{ 'gua/'|url }}">观象问卦</a>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="foot">
+<p>古籍内容由网友收集整理，仅供传统文化研究参考；中医类内容不能代替就医。</p>
+<p>{{ config.copyright }} · <a href="{{ config.repo_url }}">GitHub</a>{% if page and page.edit_url and not page.is_homepage %} · <a href="{{ page.edit_url }}">校订此页</a>{% endif %}</p>
+</footer>
+<dialog class="search" id="search" aria-label="搜索">
+<form method="dialog"><input id="sq" type="search" placeholder="例如：用神、潜龙勿用、滴天髓" autocomplete="off" aria-label="搜索内容"><button aria-label="关闭搜索">关闭</button></form>
+<div id="sr" aria-live="polite"></div>
+</dialog>
+</body>
+</html>

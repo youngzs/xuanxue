@@ -1,12 +1,12 @@
 site_name: 玄学宝典
-site_url: https://zhouyi.aiidea.xyz/
+site_url: https://xuanxue.vercel.app/
 site_author: Yanteruo
 site_description: 收集整理易学，医学，玄学宝典，对此有兴趣的同学
 docs_dir: docs
 # Repository
 repo_name: youngzs/xuanxue
 repo_url: https://github.com/youngzs/xuanxue
-edit_uri: https://github.com/youngzs/xuanxue/tree/main/docs/
+edit_uri: edit/main/docs/
 
 # Copyright
 copyright: Copyright &copy; 2023 youngzs
@@ -354,95 +354,19 @@ nav:
   - 鬼门十三针:
     - 鬼门十三针/index.md
 
+# 自写的轻量主题，见 theme/；首页与书目由 hooks/site.py 按上面的 nav 生成
 theme:
-  name: material
-  custom_dir: ./docs
-  language: zh
-  features:
-    # - announce.dismiss
-    - content.action.edit
-    # - content.action.view
-    - content.code.annotate
-    - content.code.copy
-    - content.tabs.link
-    - content.tooltips
-    # - header.autohide
-    # - navigation.expand
-    - navigation.indexes
-    # - navigation.instant
-    # - navigation.prune
-    - navigation.sections
-    # - navigation.tabs
-    # - navigation.tabs.sticky
-    - navigation.top
-    - navigation.footer
-    - navigation.tracking
-    - search.highlight
-    - search.share
-    - search.suggest
-    - toc.follow
-    # - toc.integrate
-  palette:
-    - scheme: default
-      primary: white
-      # accent: indigo
-      toggle:
-        icon: material/weather-sunny
-        name: Switch to dark mode
-    - scheme: slate
-      # primary: grey
-      # accent: indigo
-      toggle:
-        icon: material/weather-night
-        name: Switch to light mode
-  font:
-    text: Noto Sans SC
-    code: Fira Code
-  favicon: assets/images/favicon.png
-  logo: assets/images/logo.png
-  icon:
-    logo: logo
-    repo: fontawesome/brands/github
-    edit: material/file-edit-outline
+  name: null
+  custom_dir: theme
+  static_templates:
+    - 404.html
 
-extra:
-  generator: false
+# 不用自带的 search 插件：它会生成一个 50 MB 的索引，全文搜索改由 Pagefind 分片加载
+plugins: []
 
-# Plugins
-plugins:
-  - search
+hooks:
+  - hooks/site.py
 
-# Extensions
-markdown_extensions:
-  - abbr
-  - admonition
-  - attr_list
-  - def_list
-  - footnotes
-  - md_in_html
-  - toc:
-      permalink: true
-  - pymdownx.arithmatex:
-      generic: true
-  - pymdownx.betterem:
-      smart_enable: all
-  - pymdownx.caret
-  - pymdownx.details
-  - pymdownx.highlight:
-      anchor_linenums: true
-  - pymdownx.inlinehilite
-  - pymdownx.snippets
-  - pymdownx.superfences
-  - pymdownx.keys
-  # - pymdownx.magiclink:
-  #     repo_url_shorthand: true
-  #     user: squidfunk
-  #     repo: mkdocs-material
-  - pymdownx.mark
-  - pymdownx.smartsymbols
-  - pymdownx.tabbed:
-      alternate_style: true
-  - pymdownx.tasklist:
-      custom_checkbox: true
-  - pymdownx.tilde
-
+validation:
+  nav:
+    omitted_files: ignore
