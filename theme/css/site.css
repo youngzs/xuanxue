@@ -136,3 +136,8 @@ article p{text-align:left}
 .ai-ask{display:flex;gap:10px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
 .ai-ask textarea{flex:1;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
 @media print{.ai{display:none}}
+
+.gtext small{display:block;font-size:13px;color:var(--mute)}
+.hex{margin:0 0 34px;font-size:17px;line-height:1.85}.hex p{margin:0 0 .8em;text-align:left}
+.hex h2,.orig{font:700 22px/1.5 var(--serif);margin:0 0 .5em}.hex h3{font:700 18px/1.6 var(--serif);margin:1.3em 0 .2em}
+.faq{margin:44px 0 0;padding-top:28px;border-top:1px solid var(--line)}.hex .by{font-size:14px;color:var(--mute)}

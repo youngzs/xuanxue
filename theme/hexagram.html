@@ -1,0 +1,15 @@
+{% if not faq %}<section class="hex" data-pagefind-ignore aria-label="白话摘要">
+<h2>{{ hex.name }}卦白话摘要</h2>
+<p>{{ hex.gist }}</p>
+<p class="by">摘要与文末的问答由 AI 依据本页原文撰写，不是古籍内容，请以原文为准。</p>
+</section>
+{% else %}<section class="hex faq" data-pagefind-ignore aria-label="常见问题">
+<h2>关于{{ hex.name }}卦的常见问题</h2>
+<h3>占到{{ hex.name }}卦，该怎么看？</h3>
+<p>{{ hex.ask }}有动爻时，要以动爻的爻辞为主，不能只看卦名。</p>
+<h3>{{ hex.name }}卦的六爻在讲什么？</h3>
+<p>{{ hex.yao }}</p>
+<h3>{{ hex.name }}卦由哪两个卦组成，和哪些卦有关？</h3>
+<p>上卦是{{ hex.upper }}，下卦是{{ hex.lower }}，在通行本里排第 {{ hex.n }}。{% for r in hex.related %}{{ r.label }}是<a href="{{ r.file.url|url }}">{{ r.name }}卦</a>（{{ r.why }}）{{ '。' if loop.last else '；' }}{% endfor %}</p>
+<p class="by">占卦结果只供传统文化学习与自我反思，不能代替医疗、法律、投资等方面的专业意见。</p>
+</section>{% endif %}

@@ -1,7 +1,8 @@
 site_name: 玄学宝典
-site_url: https://xuanxue.vercel.app/
+# 正式网址。xuanxue.vercel.app 是同一个网站的旧地址，仍可访问
+site_url: https://zhouyi.yangyubo.cn/
 site_author: Yanteruo
-site_description: 收集整理易学，医学，玄学宝典，对此有兴趣的同学
+site_description: 收录一百六十多部易学、命理、风水与中医典籍原文，可全文搜索；在线摇卦，排八字、紫微、奇门，AI 结合经文白话解读。免费，不用登录。
 docs_dir: docs
 # Repository
 repo_name: youngzs/xuanxue
@@ -34,7 +35,7 @@ nav:
     - 滴天髓-原文/index.md
   - 滴天髓阐微:
     - 滴天髓阐微/index.md
-  - 神锋通考:
+  - 神峰通考:
     - 神锋通考/index.md
   - 命理探源:
     - 命理探源/index.md
@@ -54,7 +55,7 @@ nav:
     - 鬼谷遗文/index.md
   - 呱呱集:
     - 呱呱集/index.md
-  - 造化元玥评注:
+  - 造化元钥评注:
     - 造化元玥评注/index.md
   - 子平真诠:
     - 子平真诠/index.md
@@ -72,7 +73,7 @@ nav:
     - 八字理论进阶版/index.md
   - 古方八阵:
     - 古方八阵/index.md
-  - 壬学锁记:
+  - 壬学琐记:
     - 壬学锁记/index.md
   - 奇经八脉考:
     - 奇经八脉考/index.md
@@ -90,11 +91,15 @@ nav:
   - 2020庚子流年运气简评:
     - 2020庚子流年运气简评/index.md
 - 易经、梅花易数:
+  - 易经:
+    - 易经/index.md
+  - 京氏易传:
+    - 京氏易传/index.md
   - 皇极经世:
     - 皇极经世/index.md
   - 梅花易数:
     - 梅花易数/index.md
-  - 皇级经世书:
+  - 皇极经世书:
     - 皇级经世书/index.md
   - 增删卜易:
     - 增删卜易/index.md
@@ -154,7 +159,7 @@ nav:
     - 注解大六壬指南/index.md
 
 - 紫微斗数:
-  - 斗数发微轮:
+  - 斗数发微论:
     - 斗数发微轮/index.md
   - 斗数骨髓赋:
     - 斗数骨髓赋/index.md
@@ -215,7 +220,7 @@ nav:
     - 公笃相法/index.md
   - 观人于微:
     - 观人于微/index.md
-  - 金姣剪:
+  - 金较剪:
     - 金姣剪/index.md
   - 柳庄神相:
     - 柳庄神相/index.md
@@ -267,7 +272,7 @@ nav:
     - 黄庭外景经/index.md
   - 周易参同契:
     - 周易参同契/index.md
-  - 太上皇庭中景经:
+  - 太上黄庭中景经:
     - 太上皇庭中景经/index.md
 - 拳法:
   - 八段锦:
@@ -278,13 +283,9 @@ nav:
     - 五禽戏/index.md
   - 易筋经:
     - 易筋经/index.md
-  - 易经:
-    - 易经/index.md
 - 中医宝典:
   - 中医内科方剂索引:
     - 中医内科方剂索引/index.md
-  - 京氏易传:
-    - 京氏易传/index.md
   - 伤寒杂病论:
     - 伤寒杂病论/index.md
   - 傅青主女科:
@@ -315,11 +316,11 @@ nav:
     - 流年祈福篇/index.md
   - 温热论:
     - 温热论/index.md
-  - 温病条辩:
+  - 温病条辨:
     - 温病条辩/index.md
   - 濒湖脉学:
     - 濒湖脉学/index.md
-  - 灵柩:
+  - 灵枢:
     - 灵柩/index.md
   - 痧胀玉衡:
     - 痧胀玉衡/index.md
@@ -349,7 +350,7 @@ nav:
     - 铜人针灸经/index.md
   - 难经:
     - 难经/index.md
-  - 颅鹵经:
+  - 颅囟经:
     - 颅鹵经/index.md
   - 鬼门十三针:
     - 鬼门十三针/index.md

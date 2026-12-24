@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for u in tool_urls %}
+<url><loc>{{ (config.site_url ~ u)|e }}</loc></url>
+{%- endfor %}
+{%- for file in pages %}{% if file.page and file.page.canonical_url %}
+<url><loc>{{ file.page.canonical_url|e }}</loc></url>
+{%- endif %}{% endfor %}
+</urlset>

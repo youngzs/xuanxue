@@ -4,10 +4,20 @@ const G = {"111111":["乾为天","乾，元亨利贞。"],"000000":["坤为地",
 const $ = s => document.querySelector(s), box = $('#lines'), btn = $('#cb'), link = $('#gl'), href = link.getAttribute('href');
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const coin = () => crypto.getRandomValues(new Uint8Array(1))[0] & 1 ? 3 : 2;
-let busy = false;
+let busy = false, today;
+/* 今日一卦：北京时间早上 6 点换，和 api/feed.js 的 /daily.xml 用同一个算法 */
+fetch(document.body.dataset.base.replace(/\/?$/, '/') + 'js/gua64.json').then(r => r.json()).then(list => {
+  if (busy || btn.dataset.done) return;
+  const [bits, url] = list[(Math.floor((Date.now() + 72e5) / 864e5) * 37 + 11) % 64], g = G[bits];
+  [...box.children].reverse().forEach((r, i) => r.className = bits[i] === '1' ? 'yang' : 'yin');
+  $('#gk').textContent = '今日一卦'; $('#gn').textContent = g[0]; $('#gt').textContent = g[1];
+  box.setAttribute('aria-label', '今日一卦：' + g[0]);
+  link.href = '/' + url; link.textContent = '读这一卦的白话与原文'; link.hidden = false; today = true;
+}).catch(() => {});
 $('#cast').onsubmit = async e => {
   e.preventDefault(); if (busy) return; busy = btn.disabled = true;
   const rows = [...box.children].reverse(), lines = [];
+  btn.dataset.done = 1; today = false; $('#gk').textContent = ''; link.textContent = '看六爻排盘与解读';
   rows.forEach(r => r.className = 'wait'); link.hidden = true; $('#gn').textContent = '摇卦中'; $('#gt').textContent = '';
   for (const r of rows) {
     if (!still) await new Promise(ok => setTimeout(ok, 330));
@@ -20,5 +30,5 @@ $('#cast').onsubmit = async e => {
   link.href = href + '#yj=' + lines.join(''); link.hidden = false;
   btn.textContent = '再摇一卦'; busy = btn.disabled = false;
 };
-link.onclick = () => { try { sessionStorage.setItem('guanxiang-q', $('#cq').value.trim()); } catch (e) {} };
+link.onclick = () => { if (today) return; try { sessionStorage.setItem('guanxiang-q', $('#cq').value.trim()); } catch (e) {} };
 })();

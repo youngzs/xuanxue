@@ -15,9 +15,12 @@
 <h1 data-pagefind-meta="title" data-pagefind-ignore>{{ page.title }}</h1>
 <span hidden data-pagefind-meta="book" data-pagefind-ignore>{{ book.name }}</span>
 {% if chapter.ai %}<section class="ai" id="ai" data-pagefind-ignore data-id="{{ chapter.ai }}" data-book="{{ book.name|e }}" data-title="{{ page.title|e }}" aria-label="AI 解读"></section>{% endif %}
+{% if hex %}{% include "hexagram.html" %}{% endif %}
 <div id="text">
+{% if hex %}<h2 class="orig">原文</h2>{% endif %}
 {{ page.content }}
 </div>
+{% if hex %}{% with faq = true %}{% include "hexagram.html" %}{% endwith %}{% endif %}
 </article>
 <nav class="pn" aria-label="翻页">
 {% if prev_chapter %}<a href="{{ prev_chapter.file.url|url }}"><small>上一篇</small>{{ prev_chapter.short }}</a>{% else %}<a href="{{ book.index.url|url }}"><small>返回</small>{{ book.name }}目录</a>{% endif %}

@@ -7,7 +7,10 @@
     "api/feed.js": { "includeFiles": "feed-data/**" },
     "api/ai.js": { "includeFiles": "ai-data/**", "maxDuration": 60 }
   },
-  "rewrites": [{ "source": "/feed.xml", "destination": "/api/feed" }],
+  "rewrites": [
+    { "source": "/feed.xml", "destination": "/api/feed" },
+    { "source": "/daily.xml", "destination": "/api/feed?daily=1" }
+  ],
   "headers": [
     {
       "source": "/gua/lib/(.*)",

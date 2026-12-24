@@ -12,17 +12,17 @@
 <div class="lines" id="lines" role="img" aria-label="卦象：地天泰">
 {% for i in range(6) %}<i class="{{ 'yin' if i < 3 else 'yang' }}"></i>{% endfor %}
 </div>
-<div class="gtext" aria-live="polite"><b id="gn">地天泰</b><p id="gt">泰，小往大来，吉亨。</p><a id="gl" class="more" href="{{ 'gua/'|url }}" hidden>看六爻排盘与解读</a></div>
+<div class="gtext" aria-live="polite"><small id="gk"></small><b id="gn">地天泰</b><p id="gt">泰，小往大来，吉亨。</p><a id="gl" class="more" href="{{ 'gua/'|url }}" hidden>看六爻排盘与解读</a></div>
 </div>
 </div>
 <nav class="modes" aria-label="观象问卦的门类">
 {% for k, n, d in [('yj','周易','三种起卦，排六爻'),('bazi','八字','四柱、十神、大运'),('ziwei','紫微','十二宫星盘'),('qimen','奇门','时家九宫盘'),('fs','八宅','八方游年吉凶'),('xk','玄空','运盘与流年飞星'),('cezi','测字','写一个字来问'),('face','面相','照片或文字描述')] %}
-<a href="{{ 'gua/'|url }}#{{ k }}"><b>{{ n }}</b><span>{{ d }}</span></a>
+<a href="{{ tool_url(k)|url }}"><b>{{ n }}</b><span>{{ d }}</span></a>
 {% endfor %}
 </nav>
 </section>
 <div class="shelf">
-<nav class="cats" aria-label="典籍分类">{% for c in cats %}<a href="#{{ c.id }}">{{ c.name }}</a>{% endfor %}<a href="{{ 'rss/'|url }}">RSS 每日一篇</a></nav>
+<nav class="cats" aria-label="典籍分类">{% for c in cats %}<a href="#{{ c.id }}">{{ c.name }}</a>{% endfor %}<a href="{{ 'rss/'|url }}">RSS 每日一卦、每日一篇</a></nav>
 {% for c in cats %}
 <section class="cat" id="{{ c.id }}">
 <h2>{{ c.name }}</h2>
