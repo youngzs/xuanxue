@@ -18,13 +18,25 @@ const LIMIT = { minute: 6, day: 40, site: 1500 }; // 每人每分钟、每人每
 // Vercel 上这个项目最多跑 60 秒（见 vercel.json），留一点时间收尾
 const TIME = 54000, LOCK = 65, MAX_TURNS = 24, MAX_CHARS = 40000;
 const env = (...names) => names.map((n) => process.env[n]).find(Boolean) || "";
+// Vercel 连接 Redis 时可以给变量名加前缀，所以按结尾找，并保证地址和口令来自同一组
+function redisEnv() {
+  for (const [u, t] of [["KV_REST_API_URL", "KV_REST_API_TOKEN"], ["UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"]])
+    for (const k of Object.keys(process.env))
+      if (k.endsWith(u) && process.env[k] && process.env[k.slice(0, -u.length) + t])
+        return { redis: process.env[k], token: process.env[k.slice(0, -u.length) + t] };
+  return { redis: "", token: "" };
+}
 const conf = () => ({
-  key: env("AI_KEY"),
+  key: env("AI_KEY", ...Object.keys(process.env).filter((k) => k.toUpperCase() === "AI_KEY")).trim(),
   base: (env("AI_BASE") || ZHIPU).replace(/\/+$/, ""),
   models: (env("AI_MODEL") || "glm-4.7-flash,glm-4-flash-250414").split(",").map((s) => s.trim()).filter(Boolean),
-  redis: env("KV_REST_API_URL", "UPSTASH_REDIS_REST_URL"),
-  token: env("KV_REST_API_TOKEN", "UPSTASH_REDIS_REST_TOKEN"),
+  ...redisEnv(),
 });
+// 预览环境里说明缺哪一项，只给变量名，不给值
+const status = (c) => process.env.VERCEL_ENV !== "preview" ? { on: isOn(c) } : {
+  on: isOn(c), key: !!c.key, redis: !!c.redis,
+  names: Object.keys(process.env).filter((k) => /^AI|KV_|REDIS|UPSTASH/i.test(k)).sort(),
+};
 const isOn = (c) => !!(c.key && c.redis && c.token);
 
 async function redis(c, ...cmds) {
@@ -186,7 +198,7 @@ module.exports = async (req, res) => {
   try {
     if (req.method === "GET") {
       const id = q.get("id"), kind = q.get("kind");
-      if (!id) return json(res, 200, { on: isOn(c) }, "public, max-age=0, s-maxage=60");
+      if (!id) return json(res, 200, status(c), "public, max-age=0, s-maxage=60");
       if (!["read", "map"].includes(kind)) throw new Fail(400, "bad_request");
       article(id);
       if (!isOn(c)) return json(res, 200, { on: false });
