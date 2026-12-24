@@ -71,6 +71,8 @@ article pre{white-space:pre-wrap;font:inherit;margin:0 0 1.05em}article code{fon
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:48px 0 32px;border-top:1px solid var(--line)}
 .pn a{padding:16px 0;text-decoration:none;color:var(--ink);line-height:1.5}.pn a:hover{color:var(--jade)}
 .pn small{display:block;color:var(--mute)}.pn .nx{text-align:right}
+.tip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;margin:0 0 32px;font-size:15px;color:var(--mute)}
+.tip a{padding:6px 18px;border:1px solid var(--jade);border-radius:6px;font-weight:600;text-decoration:none}.tip a:hover{background:var(--jade);color:var(--bg)}
 .toolcard{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#0f1a17;color:#ece5d3;border-radius:8px;padding:20px 24px}
 .toolcard h2{margin:0;font:400 28px/1.2 Brush,KaiTi,serif}.toolcard p{margin:4px 0 0;color:#a9b4ad;font-size:15px}
 
@@ -110,7 +112,7 @@ article p{text-align:left}
 :root{--read:18px}
 }
 @media(prefers-reduced-motion:reduce){.lines i.now{animation:none}}
-@media print{.top,.pn,.toolcard,.foot{display:none}}
+@media print{.top,.pn,.tip,.toolcard,.foot{display:none}}
 
 .ai{margin:0 0 30px;font-size:16px;line-height:1.75}
 .ai-bar{display:flex;flex-wrap:wrap;gap:10px}

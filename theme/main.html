@@ -23,6 +23,7 @@
 {% if prev_chapter %}<a href="{{ prev_chapter.file.url|url }}"><small>上一篇</small>{{ prev_chapter.short }}</a>{% else %}<a href="{{ book.index.url|url }}"><small>返回</small>{{ book.name }}目录</a>{% endif %}
 {% if next_chapter %}<a class="nx" href="{{ next_chapter.file.url|url }}"><small>下一篇</small>{{ next_chapter.short }}</a>{% else %}<a class="nx" href="{{ book.index.url|url }}"><small>已是末篇</small>{{ book.name }}目录</a>{% endif %}
 </nav>
+<p class="tip">如果这里的整理对你有帮助，欢迎随意赞赏。<a href="{{ 'assets/images/zanshang.jpg'|url }}" data-tip>赞赏支持</a></p>
 {% include "toolcard.html" %}
 </div>
 {% elif book %}
