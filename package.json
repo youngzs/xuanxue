@@ -2,5 +2,10 @@
   "name": "xuanxue",
   "private": true,
   "description": "只用来给 Vercel 指定 Node.js 版本；网站由 mkdocs 构建，见 requirements.txt",
-  "engines": { "node": "24.x" }
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
 }

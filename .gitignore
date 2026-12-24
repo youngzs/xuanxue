@@ -4,3 +4,4 @@ __pycache__/
 .venv/
 feed-data/
 ai-data/
+node_modules/
