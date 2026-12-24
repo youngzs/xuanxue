@@ -12,7 +12,7 @@ const PROVIDERS = {
     hint: '点下面的按钮登录 OpenRouter 并同意授权，key 会自动填好。名字带 :free 的模型不花钱，每天约 50 次。', extra: t => ({ reasoning: { effort: { quick: 'low', complex: 'high' }[t] || 'medium' } }) },
   zhipu: { name: '智谱 GLM（有免费模型）', base: 'https://open.bigmodel.cn/api/paas/v4', models: ['glm-4.7-flash', 'glm-4-flash-250414', 'glm-4.6v-flash'], url: 'https://bigmodel.cn/usercenter/proj-mgmt/apikeys', invite: 'https://www.bigmodel.cn/invite?icode=CypSOtSu8EMQR9JStvXnnLC%2Fk7jQAKmT1mpEiZXXnFw%3D',
     inviteText: '还没有账号？用本站的邀请链接注册', inviteNote: '（邀请链接：注册并完成实名认证后，你和站长各得 2000 万 GLM-5.3-Flash Tokens，以智谱活动规则为准。不想用邀请，直接去官网注册也一样能用免费模型。）',
-    hint: '国内手机号即可注册，glm-4.7-flash 免费。智谱的接口不允许网页直接调用，所以你的 key 会经本站服务器转发，本站不保存。', relay: 'zhipu', extra: t => ({ thinking: { type: t === 'quick' ? 'disabled' : 'enabled' } }) },
+    hint: '国内手机号即可注册，glm-4.7-flash 免费。智谱的接口不允许网页直接调用，所以你的 key 会经本站服务器转发，本站不保存。', relay: 'zhipu', extra: t => ({ thinking: { type: t === 'complex' ? 'enabled' : 'disabled' } }) },
   deepseek: { name: 'DeepSeek', base: 'https://api.deepseek.com', models: ['deepseek-flash', 'deepseek-v4-pro'], url: 'https://platform.deepseek.com/api_keys', hint: '按用量付费，价格很低，需要先充值。',
     extra: t => t === 'quick' ? { thinking: { type: 'disabled' } } : { thinking: { type: 'enabled' }, reasoning_effort: t === 'complex' ? 'high' : 'low' } },
   openai: { name: 'OpenAI', base: 'https://api.openai.com/v1', models: ['gpt-6-luna', 'gpt-6.1-terra', 'gpt-6.2-sol', 'gpt-6.3-astra'], images: true, url: 'https://platform.openai.com/api-keys', hint: '按用量付费。', extra: effort('low', 'medium', 'high') },

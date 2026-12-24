@@ -15,7 +15,8 @@ const P = require("../theme/js/ai-prompts.js");
 
 const ZHIPU = "https://open.bigmodel.cn/api/paas/v4";
 const LIMIT = { minute: 6, day: 40, site: 1500 }; // 每人每分钟、每人每天、全站每天
-const LOCK = 280, MAX_TURNS = 24, MAX_CHARS = 40000;
+// Vercel 上这个项目最多跑 60 秒（见 vercel.json），留一点时间收尾
+const TIME = 54000, LOCK = 65, MAX_TURNS = 24, MAX_CHARS = 40000;
 const env = (...names) => names.map((n) => process.env[n]).find(Boolean) || "";
 const conf = () => ({
   key: env("AI_KEY"),
@@ -87,13 +88,14 @@ function turnsOf(body) {
 // 免费模型常有并发限制，依次换下一个试
 async function open(c, messages) {
   let last;
+  const signal = AbortSignal.timeout(TIME);
   for (const model of c.models) {
     const body = { model, messages, stream: true };
     if (c.base === ZHIPU && /^glm-4\.[5-7]/.test(model)) body.thinking = { type: "disabled" };
     try {
       const r = await fetch(c.base + "/chat/completions", {
         method: "POST", headers: { Authorization: "Bearer " + c.key, "Content-Type": "application/json" },
-        body: JSON.stringify(body), signal: AbortSignal.timeout(270000),
+        body: JSON.stringify(body), signal,
       });
       if (r.ok && r.body) return { model, stream: r.body };
       last = r.status;
@@ -164,7 +166,7 @@ async function relay(req, res, body) {
   if (!/^Bearer \S{8,200}$/.test(auth)) throw new Fail(401, "auth");
   const r = await fetch(ZHIPU + "/chat/completions", {
     method: "POST", headers: { Authorization: auth, "Content-Type": "application/json" },
-    body: JSON.stringify(body), signal: AbortSignal.timeout(290000),
+    body: JSON.stringify(body), signal: AbortSignal.timeout(TIME),
   });
   res.statusCode = r.status;
   res.setHeader("Content-Type", r.headers.get("content-type") || "application/json");

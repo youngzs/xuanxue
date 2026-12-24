@@ -5,7 +5,7 @@
   "outputDirectory": "site",
   "functions": {
     "api/feed.js": { "includeFiles": "feed-data/**" },
-    "api/ai.js": { "includeFiles": "ai-data/**" }
+    "api/ai.js": { "includeFiles": "ai-data/**", "maxDuration": 60 }
   },
   "rewrites": [{ "source": "/feed.xml", "destination": "/api/feed" }],
   "headers": [
