@@ -10,7 +10,8 @@ const PROVIDERS = {
   site: { name: '本站免费模型（不用注册）', hint: '不用填 key，由本站提供，每人每天有次数限制，不能看照片。你的问题会经本站服务器转给模型厂商，本站不保存。' },
   openrouter: { name: 'OpenRouter（可免费，登录后自动填好）', base: 'https://openrouter.ai/api/v1', models: ['z-ai/glm-5.3:free', 'openrouter/free', 'google/gemma-4-31b-it:free', 'deepseek/deepseek-v4.1-flash-1214', 'openai/gpt-6.2-sol', 'anthropic/claude-opus-5.6'], images: true, url: 'https://openrouter.ai/settings/keys',
     hint: '点下面的按钮登录 OpenRouter 并同意授权，key 会自动填好。名字带 :free 的模型不花钱，每天约 50 次。', extra: t => ({ reasoning: { effort: { quick: 'low', complex: 'high' }[t] || 'medium' } }) },
-  zhipu: { name: '智谱 GLM（有免费模型）', base: 'https://open.bigmodel.cn/api/paas/v4', models: ['glm-4.7-flash', 'glm-4-flash-250414', 'glm-4.6v-flash'], url: 'https://bigmodel.cn/usercenter/proj-mgmt/apikeys',
+  zhipu: { name: '智谱 GLM（有免费模型）', base: 'https://open.bigmodel.cn/api/paas/v4', models: ['glm-4.7-flash', 'glm-4-flash-250414', 'glm-4.6v-flash'], url: 'https://bigmodel.cn/usercenter/proj-mgmt/apikeys', invite: 'https://www.bigmodel.cn/invite?icode=CypSOtSu8EMQR9JStvXnnLC%2Fk7jQAKmT1mpEiZXXnFw%3D',
+    inviteText: '还没有账号？用本站的邀请链接注册', inviteNote: '（邀请链接：注册并完成实名认证后，你和站长各得 2000 万 GLM-5.3-Flash Tokens，以智谱活动规则为准。不想用邀请，直接去官网注册也一样能用免费模型。）',
     hint: '国内手机号即可注册，glm-4.7-flash 免费。智谱的接口不允许网页直接调用，所以你的 key 会经本站服务器转发，本站不保存。', relay: 'zhipu', extra: t => ({ thinking: { type: t === 'quick' ? 'disabled' : 'enabled' } }) },
   deepseek: { name: 'DeepSeek', base: 'https://api.deepseek.com', models: ['deepseek-flash', 'deepseek-v4-pro'], url: 'https://platform.deepseek.com/api_keys', hint: '按用量付费，价格很低，需要先充值。',
     extra: t => t === 'quick' ? { thinking: { type: 'disabled' } } : { thinking: { type: 'enabled' }, reasoning_effort: t === 'complex' ? 'high' : 'low' } },
@@ -196,15 +197,17 @@ function build() {
   for (const [id, p] of Object.entries(PROVIDERS)) { const o = el('option', '', p.name); o.value = id; pick.append(o); }
   const get = el('a', '', '去官网申请 key'); get.target = '_blank'; get.rel = 'noopener';
   const getP = el('p'); getP.append(get);
+  const inv = el('a'), invNote = el('span'), invP = el('p'); inv.target = '_blank'; inv.rel = 'noopener sponsored'; invP.append(inv, invNote);
   const fKey = field('API key', key), fBase = field('接口地址', base), fModel = field('模型（可以改成别的）', model), fWhere = field('保存方式', where), say = el('p', 'say'); say.setAttribute('role', 'status');
   const acts = el('div', 'acts'), ok = btn('保存', 'main'), test = btn('测试连接'), clear = btn('清除这家的 key'), close = btn('关闭');
   acts.append(ok, test, clear, close);
-  d.append(el('h2', '', '模型设置'), field('用哪一家的模型', pick), hint, login, getP, fKey, fBase, fModel, list, fWhere, say, acts);
+  d.append(el('h2', '', '模型设置'), field('用哪一家的模型', pick), hint, login, invP, getP, fKey, fBase, fModel, list, fWhere, say, acts);
   document.body.append(d);
   let s;
   const paint = async () => {
     const p = PROVIDERS[s.p], c = s.c[s.p] || {}, free = s.p === 'site';
     pick.value = s.p; hint.textContent = p.hint; login.hidden = s.p !== 'openrouter'; getP.hidden = !p.url; if (p.url) get.href = p.url;
+    invP.hidden = !p.invite; if (p.invite) { inv.href = p.invite; inv.textContent = p.inviteText; invNote.textContent = p.inviteNote; }
     [fKey, fModel, fWhere, clear].forEach(n => n.hidden = free); fBase.hidden = !p.askBase;
     key.value = c.key || ''; base.value = c.base || p.base || ''; model.value = c.model || p.models?.[0] || ''; where.value = s.where;
     list.replaceChildren(...(p.models || []).map(m => { const o = el('option'); o.value = m; return o; }));

@@ -1,12 +1,11 @@
 {
   "framework": null,
-  "fluid": true,
   "installCommand": "echo skip",
   "buildCommand": "sh vercel-build.sh",
   "outputDirectory": "site",
   "functions": {
     "api/feed.js": { "includeFiles": "feed-data/**" },
-    "api/ai.js": { "includeFiles": "ai-data/**", "maxDuration": 300 }
+    "api/ai.js": { "includeFiles": "ai-data/**" }
   },
   "rewrites": [{ "source": "/feed.xml", "destination": "/api/feed" }],
   "headers": [
