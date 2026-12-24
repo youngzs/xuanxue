@@ -63,7 +63,7 @@ function article(id) {
   try { return JSON.parse(readFileSync(join(process.cwd(), "ai-data", id + ".json"), "utf8")); }
   catch (e) { throw new Fail(404, "no_article"); }
 }
-const slot = (kind, id) => `ai:v1:${kind}:${id}`;
+const slot = (kind, id) => `ai:v2:${kind}:${id}`;
 
 // IP 只以当天有效的散列形式计数，过期自动删除
 function visitor(req) {
@@ -97,11 +97,13 @@ function turnsOf(body) {
   return out;
 }
 
-// 免费模型常有并发限制，依次换下一个试
+// 免费模型常有并发限制。第一个模型质量最好，忙的时候多等两次，再换后面的
 async function open(c, messages) {
   let last;
-  const signal = AbortSignal.timeout(TIME);
-  for (const model of c.models) {
+  const signal = AbortSignal.timeout(TIME), tried = [];
+  for (const [model, wait] of [[c.models[0], 0], [c.models[0], 2000], [c.models[0], 5000], ...c.models.slice(1).map((m) => [m, 0])]) {
+    if (wait && last !== 429) continue;
+    if (wait) await new Promise((ok) => setTimeout(ok, wait));
     const body = { model, messages, stream: true };
     if (c.base === ZHIPU && /^glm-4\.[5-7]/.test(model)) body.thinking = { type: "disabled" };
     try {
@@ -109,22 +111,24 @@ async function open(c, messages) {
         method: "POST", headers: { Authorization: "Bearer " + c.key, "Content-Type": "application/json" },
         body: JSON.stringify(body), signal,
       });
-      if (r.ok && r.body) return { model, stream: r.body };
+      if (r.ok && r.body) return { model, stream: r.body, tried };
       last = r.status;
-      console.error("AI 上游出错", model, r.status, (await r.text()).slice(0, 300));
-    } catch (e) { last = 0; console.error("AI 上游连不上", model, e.message); }
+      const why = (await r.text()).slice(0, 200);
+      tried.push(`${model} ${r.status} ${why}`);
+      console.error("AI 上游出错", model, r.status, why);
+    } catch (e) { last = 0; tried.push(`${model} ${e.message}`); console.error("AI 上游连不上", model, e.message); }
   }
   throw new Fail(last === 429 ? 429 : 502, last === 429 ? "busy" : "upstream_error");
 }
 
 // 边转发边收集全文。访客中途离开也收完，这样结果仍能存下来
-async function pipe(res, { model, stream }) {
+async function pipe(res, { model, stream, tried }) {
   res.statusCode = 200;
   res.setHeader("Content-Type", "text/event-stream; charset=utf-8");
   res.setHeader("Cache-Control", "no-store");
   let text = "", rest = "", end = "";
   const send = (o) => { if (!res.destroyed) res.write("data: " + JSON.stringify(o) + "\n\n"); };
-  send({ model });
+  send(process.env.VERCEL_ENV === "preview" ? { model, tried } : { model });
   const dec = new TextDecoder();
   const line = (l) => {
     if (!l.startsWith("data:")) return;
@@ -162,7 +166,9 @@ async function generate(c, req, res, kind, id) {
     out = await pipe(res, up);
     if (out.end === "stop" && P.good(kind, out.text)) {
       try {
-        await redis(c, ["SET", key, JSON.stringify({ text: out.text, model: up.model, at: new Date().toISOString().slice(0, 10) })]);
+        const set = ["SET", key, JSON.stringify({ text: out.text, model: up.model, at: new Date().toISOString().slice(0, 10) })];
+        // 备用模型写的只留一天，之后有机会换成更好的
+        await redis(c, up.model === c.models[0] ? set : [...set, "EX", 86400]);
         out.send({ saved: true });
       } catch (e) { console.error("解读没有存下来", e.message); }
     }
