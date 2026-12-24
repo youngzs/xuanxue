@@ -2,7 +2,10 @@
 {% block head %}{% if page.is_homepage %}<link rel="preload" href="{{ 'font/song.woff2'|url }}" as="font" type="font/woff2" crossorigin>
 <script defer src="{{ 'js/home.js'|url }}"></script>{% elif chapter %}
 {% if prev_chapter %}<link rel="prev" href="{{ prev_chapter.file.url|url }}">{% endif %}
-{% if next_chapter %}<link rel="next" href="{{ next_chapter.file.url|url }}">{% endif %}{% endif %}{% endblock %}
+{% if next_chapter %}<link rel="next" href="{{ next_chapter.file.url|url }}">{% endif %}
+{% if chapter.ai %}<script defer src="{{ 'js/ai-prompts.js'|url }}"></script>
+<script defer src="{{ 'js/llm.js'|url }}"></script>
+<script defer src="{{ 'js/ai.js'|url }}"></script>{% endif %}{% endif %}{% endblock %}
 {% block main %}
 {% if page.is_homepage %}{% include "home.html" %}
 {% elif chapter %}
@@ -11,7 +14,10 @@
 <article data-pagefind-body>
 <h1 data-pagefind-meta="title" data-pagefind-ignore>{{ page.title }}</h1>
 <span hidden data-pagefind-meta="book" data-pagefind-ignore>{{ book.name }}</span>
+{% if chapter.ai %}<section class="ai" id="ai" data-pagefind-ignore data-id="{{ chapter.ai }}" data-book="{{ book.name|e }}" data-title="{{ page.title|e }}" aria-label="AI 解读"></section>{% endif %}
+<div id="text">
 {{ page.content }}
+</div>
 </article>
 <nav class="pn" aria-label="翻页">
 {% if prev_chapter %}<a href="{{ prev_chapter.file.url|url }}"><small>上一篇</small>{{ prev_chapter.short }}</a>{% else %}<a href="{{ book.index.url|url }}"><small>返回</small>{{ book.name }}目录</a>{% endif %}

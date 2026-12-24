@@ -4,7 +4,9 @@
 - 每本书的章节列表直接取自文件夹，按文件名排序。
 - 构建结束后写出 search/titles.json（标题搜索），并用 Pagefind 建全文索引。
 - 同时把适合推送的篇章写到 feed-data/，供 api/feed.js 生成 RSS。
+- 把每篇的纯文本写到 ai-data/，供 api/ai.js 做 AI 解读。
 """
+import hashlib
 import json
 import logging
 import os
@@ -30,6 +32,9 @@ CN = {c: "%02d" % i for i, c in enumerate("一二三四五六七八九十", 1)}
 
 # RSS 只推送正文长度合适的篇章：太短的没内容，太长的不适合在阅读器里看
 FEED_CHARS = (200, 12000)
+
+# 太短的篇章没有可解读的内容
+AI_MIN_CHARS = 80
 
 state = {"command": "build"}
 
@@ -108,6 +113,11 @@ def on_page_markdown(markdown, page, config, files):
             markdown = rest
         text = re.sub(r"\s+", " ", markdown).strip()
         page.meta["description"] = text[:90]
+        if len(re.sub(r"\W", "", text)) >= AI_MIN_CHARS:
+            body = re.sub(r"\n\s*\n+", "\n", markdown).strip()
+            # 编号随正文变化：校订过的文章会重新解读，不会配上旧的解读
+            chapter["ai"] = hashlib.sha1((page.file.src_uri + "\n" + body).encode("utf-8")).hexdigest()[:16]
+            chapter["text"] = body
         return markdown
     book = state["books"].get(page.file.src_uri.split("/")[0])
     if book:
@@ -175,6 +185,17 @@ def write_feed_data(config):
         json.dump({"site": config["site_name"], "url": config["site_url"], "books": books}, f, ensure_ascii=False)
 
 
+def write_ai_data(config):
+    out = os.path.join(os.path.dirname(config["config_file_path"]), "ai-data")
+    shutil.rmtree(out, ignore_errors=True)
+    os.makedirs(out)
+    for b in state["books"].values():
+        for c in b["chapters"]:
+            if "ai" in c:
+                with open(os.path.join(out, c["ai"] + ".json"), "w", encoding="utf-8") as f:
+                    json.dump({"book": b["name"], "title": c["title"], "text": c["text"]}, f, ensure_ascii=False)
+
+
 def on_post_build(config):
     site = config["site_dir"]
     books = list(state["books"].values())
@@ -190,6 +211,7 @@ def on_post_build(config):
         log.info("本地预览不建全文索引，只能搜标题；mkdocs build 会建")
         return
     write_feed_data(config)
+    write_ai_data(config)
     try:
         subprocess.run([sys.executable, "-m", "pagefind", "--site", site, "--quiet"], check=True)
     except (OSError, subprocess.CalledProcessError) as e:

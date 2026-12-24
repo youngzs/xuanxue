@@ -4,7 +4,8 @@
   "buildCommand": "sh vercel-build.sh",
   "outputDirectory": "site",
   "functions": {
-    "api/feed.js": { "includeFiles": "feed-data/**" }
+    "api/feed.js": { "includeFiles": "feed-data/**" },
+    "api/ai.js": { "includeFiles": "ai-data/**", "maxDuration": 300 }
   },
   "rewrites": [{ "source": "/feed.xml", "destination": "/api/feed" }],
   "headers": [

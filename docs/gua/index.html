@@ -284,15 +284,6 @@ h4.sub{font:20px/1.2 var(--brush);font-weight:400;color:var(--jade);margin:18px 
 .fcard{display:grid;place-items:center}
 .fcard canvas{max-width:100%;max-height:360px;border-radius:12px}
 .fnone{color:var(--mute);padding:40px 0}
-.apidlg{max-width:min(92vw,520px);width:100%;background:var(--bg2);color:var(--ink);border:1px solid #7cc6b066;border-radius:14px;padding:20px 22px;box-shadow:0 20px 60px #000c,0 0 30px #7cc6b022}
-.apidlg::backdrop{background:#000a;backdrop-filter:blur(3px)}
-.apidlg h4{margin:0 0 6px;font:600 18px var(--serif)}
-.apidlg label{display:flex;flex-direction:column;gap:4px;margin:10px 0;font-size:13px;color:var(--mute)}
-.apidlg input,.apidlg select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:14px ui-monospace,Menlo,monospace}
-.apidlg input:focus,.apidlg select:focus{outline:2px solid #7cc6b0;outline-offset:1px}
-.apihint{font-size:13px;color:var(--mute);line-height:1.6;margin:0 0 4px}
-.apinote{min-height:1.4em;font-size:13px;color:#cfe9e0;margin:6px 0}
-.apidlg .row{flex-wrap:wrap}.apidlg .sp{flex:1}
 .btn.sm{padding:6px 12px;font-size:13px}
 .lib{color:var(--jade);white-space:nowrap;text-underline-offset:.3em}
 .books a{color:var(--ink);display:inline-block;margin:4px 20px 4px 0;text-underline-offset:.3em;text-decoration-color:#7cc6b066}
@@ -349,7 +340,7 @@ h4.sub{font:20px/1.2 var(--brush);font-weight:400;color:var(--jade);margin:18px 
   <div class="ask">
    <div class="schools" id="schools" role="tablist" aria-label="门类"></div>
   <h1>心诚则灵</h1>
-   <p class="lede">先静一静，把想问的事写下来，一事一问。再选一种方式起卦，卦成之后可请 Claude 结合经文为你解读。</p>
+   <p class="lede">先静一静，把想问的事写下来，一事一问。再选一种方式起卦，卦成之后可请 AI 结合经文为你解读。</p>
    <label class="f" for="q" id="qlab">所问之事</label>
    <textarea id="q" maxlength="300" placeholder="例如：下个月去新公司面试，结果如何？"></textarea>
    <label class="f">所问类别</label>
@@ -429,27 +420,15 @@ h4.sub{font:20px/1.2 var(--brush);font-weight:400;color:var(--jade);margin:18px 
  <div class="wrap">
   <div class="ai" id="ai">
    <div class="hd">
-    <h3 id="aiH">AI 解卦<small id="aiSub">由 Claude 结合问题与经文推演</small></h3>
+    <h3 id="aiH">AI 解卦<small id="aiSub">由 AI 结合问题与经文推演</small></h3>
     <div class="row">
-     <button class="btn zhu" id="aiGo">请 Claude 解卦</button>
+     <button class="btn zhu" id="aiGo">请 AI 解卦</button>
      <button class="btn ghost" id="aiStop" hidden>停止</button>
      <button class="btn ghost" id="aiCopy" hidden>复制解读</button>
     </div>
    </div>
    <div class="opts"><label>回答语言 <select id="optLang"></select></label><label>推演深浅 <select id="optTier"></select></label><button class="btn ghost sm" id="apiBtn" type="button" hidden>模型设置</button></div>
-   <dialog id="apiDlg" class="apidlg" aria-labelledby="apiT">
-    <form method="dialog" onsubmit="return false">
-     <h4 id="apiT">模型设置</h4>
-     <p class="apihint">填写你自己的 Anthropic API key 即可使用 AI 解读。key 只保存在你这台设备的浏览器里，解读时由浏览器直接发给下面的接口地址，不经过本站服务器。请不要在公用电脑上保存。</p>
-     <label>API key<input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..."></label>
-     <label>接口地址<input id="apiBase" type="url" spellcheck="false" placeholder="https://api.anthropic.com"></label>
-     <label>模型<input id="apiModel" spellcheck="false" placeholder="claude-opus-5-5"></label>
-     <label>保存方式<select id="apiWhere"><option value="local">保存在这台设备（下次打开还在）</option><option value="session">只在本次打开时有效</option></select></label>
-     <p class="apinote" id="apiNote" role="status"></p>
-     <div class="row gap"><button class="btn" id="apiSave" type="button">保存</button><button class="btn ghost" id="apiTest" type="button">测试连接</button><button class="btn ghost" id="apiClear" type="button">清除 key</button><span class="sp"></span><button class="btn ghost" id="apiClose" type="button">关闭</button></div>
-    </form>
-   </dialog>
-   <div class="state" id="aiState"><span>卦已排好。按下按钮，Claude 会读你的问题和整副卦盘，给出总断、趋势、应期与建议。</span></div>
+   <div class="state" id="aiState"><span>卦已排好。按下按钮，AI 会读你的问题和整副卦盘，给出总断、趋势、应期与建议。</span></div>
    <div class="out" id="out"></div>
    <div class="chat" id="chat"></div>
    <div class="follow" id="follow" hidden>
@@ -468,6 +447,7 @@ h4.sub{font:20px/1.2 var(--brush);font-weight:400;color:var(--jade);margin:18px 
 </section>
 <footer class="foot band">卦辞爻辞据《周易》通行本；八字用万年历 lunar-javascript，紫微用 iztro，奇门用 qimen-dunjia 排盘。排盘与解读仅供娱乐与自我反思参考，不构成医疗、法律、投资等任何决策建议。</footer>
 
+<script src="../js/llm.js"></script>
 <script src="lib/lunar-1.7.7.js" async onload="window.dispatchEvent(new Event('lunar'))"></script>
 <script>
 {
@@ -630,7 +610,7 @@ function hexSVG(bin,mv){
 /* ---------- render ---------- */
 function setMeta(R){const d=new Date(R.ts);$('#rmeta').textContent=`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} · ${R.gz.text} · 旬空 ${R.gz.kong} · ${R.cat}`;}
 function render(R,isSample){
- cur=R;$('#res').hidden=false;$('#res2').hidden=true;$('#aiH').firstChild.textContent='AI 解卦';$('#aiSub').textContent='由 Claude 结合问题与经文推演';
+ cur=R;$('#res').hidden=false;$('#res2').hidden=true;$('#aiH').firstChild.textContent='AI 解卦';$('#aiSub').textContent='由 AI 结合问题与经文推演';
  $('#rtag').textContent=isSample?'示例卦例':R.method;
  $('#rq').textContent=R.q?`问：${R.q}`:'问：（未写所问之事）';
  setMeta(R);
@@ -721,89 +701,29 @@ function showAI(text,done){
 }
 const spinner=()=>{const s=el('span','dot');s.innerHTML='<svg viewBox="-12 -12 24 24"><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.6s" repeatCount="indefinite"/><circle r="10" fill="#ece5d3"/><path d="M0-10A10 10 0 0 1 0 10A5 5 0 0 1 0 0A5 5 0 0 0 0-10Z" fill="#0b0f0e"/><circle cy="-5" r="1.8" fill="#0b0f0e"/><circle cy="5" r="1.8" fill="#ece5d3"/></g></svg>';return s;};
 function setState(msg,spin){const s=$('#aiState');s.innerHTML='';if(spin)s.append(spinner());s.append(el('span','',msg));}
-const ERR={not_granted:'没有获得调用 Claude 的许可，所以无法解卦。排盘与经文仍可参看。',sampling_disabled:'当前账号无法在页面里调用 Claude。',rate_limited:'调用太频繁或已到用量上限，请稍后再试。',session_expired:'登录已过期，请重新登录 Claude 后再试。',refused:'Claude 没有回答这个问题，换个问法试试。',empty_completion:'这次没有得到解读，请再试一次。',upstream_error:'连接中断了，可以再试一次。',prompt_too_large:'内容太长，请缩短所问之事。'};
-/* ---------- 自备 API key（独立部署时使用） ---------- */
-const BYO_K='guanxiang-api-v1',SDK_URL='https://esm.sh/@anthropic-ai/sdk@1.21.0';
-const FB_MODELS=['claude-fable-5-2','claude-fable-5-1','claude-opus-5-5','claude-opus-5','claude-sonnet-5-5'];
-const EFFORT={quick:'low',default:'medium',complex:'high'};
+const ERR={not_granted:'没有获得调用 AI 的许可，所以无法解卦。排盘与经文仍可参看。',sampling_disabled:'当前账号无法在页面里调用 AI。',rate_limited:'调用太频繁或已到用量上限，请稍后再试。',session_expired:'登录已过期，请重新登录 Claude 后再试。',refused:'AI 没有回答这个问题，换个问法试试。',empty_completion:'这次没有得到解读，请再试一次。',upstream_error:'连接中断了，可以再试一次。',prompt_too_large:'内容太长，请缩短所问之事。'};
+/* ---------- 模型设定与文章页共用 js/llm.js ---------- */
 const inClaude=()=>!!window.claude?.use;
-function byoLoad(){for(const st of[localStorage,sessionStorage]){try{const v=JSON.parse(st.getItem(BYO_K)||'null');if(v&&v.key)return Object.assign({base:'https://api.anthropic.com',model:'claude-opus-5-5',where:st===localStorage?'local':'session'},v);}catch(e){}}return null;}
-function byoSave(c){try{localStorage.removeItem(BYO_K);sessionStorage.removeItem(BYO_K);}catch(e){}if(!c)return;const st=c.where==='session'?sessionStorage:localStorage;st.setItem(BYO_K,JSON.stringify({key:c.key,base:c.base,model:c.model}));}
-let sdkP=null;
-const loadSDK=()=>sdkP??=import(SDK_URL).then(m=>m.default||m.Anthropic).catch(e=>{sdkP=null;throw Object.assign(new Error('sdk'),{code:'sdk_load'});});
-async function blobB64(b){const buf=new Uint8Array(await(b.arrayBuffer?b.arrayBuffer():new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsArrayBuffer(b);})));let s='';for(let i=0;i<buf.length;i+=0x8000)s+=String.fromCharCode.apply(null,buf.subarray(i,i+0x8000));return btoa(s);}
-function byoErr(e,text){
- const st=e?.status,n=e?.name||'';let code='upstream_error';
- if(n==='APIUserAbortError'||e?.name==='AbortError')code='cancelled';
- else if(e?.code==='sdk_load')code='sdk_load';
- else if(st===401||st===403)code='auth';else if(st===429||st===529)code='rate_limited';
- else if(st===400||st===404)code='bad_request';else if(st===413)code='prompt_too_large';
- else if(n==='APIConnectionError'||n==='APIConnectionTimeoutError'||!st)code='network';
- return Object.assign(new Error(code),{code,text,detail:e?.error?.error?.message||e?.message||''});
-}
-function makeByo(c){
- const fn=async(input,o={})=>{
-  const Anthropic=await loadSDK();
-  const client=new Anthropic({apiKey:c.key,baseURL:c.base.replace(/\/+$/,''),dangerouslyAllowBrowser:true,maxRetries:1});
-  let msgs=typeof input==='string'?[{role:'user',content:input}]:input.map(t=>({role:t.role,content:t.content}));
-  if(o.images&&o.images.length){const imgs=await Promise.all(o.images.map(async b=>({type:'image',source:{type:'base64',media_type:b.type||'image/jpeg',data:await blobB64(b)}})));
-   msgs=msgs.map((m,i)=>i===0?{role:'user',content:[...imgs,{type:'text',text:m.content}]}:m);}
-  const p={model:c.model,max_tokens:16000,messages:msgs,output_config:{effort:EFFORT[o.modelTier]||'medium'}};
-  if(FB_MODELS.includes(c.model)){p.betas=['server-side-fallback-2026-07-01'];p.fallbacks='default';}
-  let text='';
-  try{
-   const stream=client.beta.messages.stream(p,{signal:o.signal});
-   for await(const ev of stream){if(ev.type==='content_block_delta'&&ev.delta.type==='text_delta'){text+=ev.delta.text;o.onText?.({text});}}
-   const fin=await stream.finalMessage();
-   if(fin.stop_reason==='refusal')throw Object.assign(new Error('refused'),{code:'refused'});
-   if(!text.trim())throw Object.assign(new Error('empty'),{code:'empty_completion'});
-   return{text,truncated:fin.stop_reason==='max_tokens'};
-  }catch(e){if(e.code==='refused'||e.code==='empty_completion'){e.text=text;throw e;}throw byoErr(e,text);}
- };
- fn.limits=async()=>({images:true});
- return fn;
-}
-Object.assign(ERR,{auth:'API key 无效或没有权限。请点「模型设置」检查 key 和接口地址。',bad_request:'接口拒绝了这次请求，请在「模型设置」里检查模型名称和接口地址。',network:'连不上接口地址。若所在地区无法直连，可在「模型设置」里改用可用的中转地址。',sdk_load:'调用模型的程序没有加载成功，请检查网络后再试。',no_key:'还没有设置 API key。请点「模型设置」填写后再解读。'});
-getSample=()=>{
- if(inClaude())return sampleFn??=window.claude.use('sample').catch(()=>null);
- const c=byoLoad();return Promise.resolve(c?makeByo(c):null);
-};
-function openApiDlg(){
- const d=$('#apiDlg'),c=byoLoad()||{key:'',base:'https://api.anthropic.com',model:'claude-opus-5-5',where:'local'};
- $('#apiKey').value=c.key;$('#apiBase').value=c.base;$('#apiModel').value=c.model;
- $('#apiWhere').value=c.where;$('#apiNote').textContent=c.key?'已保存过 key，可直接修改或清除。':'';
- d.showModal?d.showModal():d.setAttribute('open','');
-}
-function readDlg(){const key=$('#apiKey').value.trim(),base=($('#apiBase').value.trim()||'https://api.anthropic.com'),model=$('#apiModel').value.trim()||'claude-opus-5-5';
- if(!key){$('#apiNote').textContent='请填写 API key。';return null;}
- if(!/^https:\/\//i.test(base)&&!/^http:\/\/(localhost|127\.0\.0\.1)/i.test(base)){$('#apiNote').textContent='接口地址需要以 https:// 开头。';return null;}
- return{key,base,model,where:$('#apiWhere').value};}
-function updApiBtn(){const b=$('#apiBtn');if(!b)return;b.hidden=inClaude();const c=byoLoad();b.textContent=c?'模型设置 ✓':'模型设置';}
-{
- $('#apiBtn').onclick=openApiDlg;
- $('#apiClose').onclick=()=>$('#apiDlg').close?.();
- $('#apiSave').onclick=()=>{const c=readDlg();if(!c)return;byoSave(c);updApiBtn();$('#apiNote').textContent=c.where==='session'?'已保存，关闭这个页面后会自动清除。':'已保存在这台设备的浏览器里。';};
- $('#apiClear').onclick=()=>{byoSave(null);$('#apiKey').value='';updApiBtn();$('#apiNote').textContent='已从这个浏览器清除。';};
- $('#apiTest').onclick=async()=>{const c=readDlg();if(!c)return;const n=$('#apiNote');n.textContent='正在连接…';
-  try{const r=await makeByo(c)('只回复两个字：在线',{modelTier:'quick'});n.textContent='连接成功：'+r.text.trim().slice(0,20);}
-  catch(e){n.textContent=(ERR[e.code]||'连接失败。')+(e.detail?'（'+String(e.detail).slice(0,120)+'）':'');}};
- updApiBtn();
-}
-function resetAI(){ctl?.abort();$('#out').innerHTML='';$('#chat').innerHTML='';$('#follow').hidden=true;$('#aiCopy').hidden=true;$('#aiStop').hidden=true;$('#aiGo').hidden=false;$('#aiGo').textContent=cur&&cur.alt?'请 Claude 解读':'请 Claude 解卦';$('#aiNote').textContent='';S.turns=[];
- setState('卦已排好。按下按钮，Claude 会读你的问题和整副卦盘，给出总断、趋势、应期与建议。');}
+for(const k in XXAI.MSG)if(!inClaude()||!ERR[k])ERR[k]=XXAI.MSG[k];
+getSample=()=>inClaude()?sampleFn??=window.claude.use('sample').catch(()=>null):XXAI.sampler();
+const openApiDlg=()=>XXAI.settings();
+function updApiBtn(){const b=$('#apiBtn');b.hidden=inClaude();b.textContent='模型设置 · '+XXAI.label();}
+$('#apiBtn').onclick=openApiDlg;addEventListener('xxai',updApiBtn);updApiBtn();
+function resetAI(){ctl?.abort();$('#out').innerHTML='';$('#chat').innerHTML='';$('#follow').hidden=true;$('#aiCopy').hidden=true;$('#aiStop').hidden=true;$('#aiGo').hidden=false;$('#aiGo').textContent=cur&&cur.alt?'请 AI 解读':'请 AI 解卦';$('#aiNote').textContent='';S.turns=[];
+ setState('卦已排好。按下按钮，AI 会读你的问题和整副卦盘，给出总断、趋势、应期与建议。');}
 async function aiOpts(R,sample,quiet){
  const o={modelTier:SET.tier};
  if(R.img){let ok=false;try{ok=!!(await sample.limits())?.images;}catch(e){}
   if(ok)o.images=[R.img];
-  else if(!(R.inp&&R.inp.desc)){if(!quiet)setState('当前环境不能把照片发给 Claude。请在上方补充五官的文字描述后重新排盘。');return false;}}
+  else if(!(R.inp&&R.inp.desc)){if(!quiet)setState('现在用的模型不能看照片。请在「模型设置」里换一个能看图的模型，或在上方补充五官的文字描述后重新排盘。');return false;}}
  return o;
 }
 async function runAI(){
  if(!cur)return;const R=cur;const sample=await getSample();
- if(!sample){if(inClaude())setState('这里打不开 Claude 解读。排好的盘仍可参看。');else{setState(ERR.no_key);openApiDlg();}return;}
+ if(!sample){if(inClaude())setState('这里打不开 AI 解读。排好的盘仍可参看。');else{setState(ERR.no_key);openApiDlg();}return;}
  const opts=await aiOpts(R,sample);if(opts===false)return;
  ctl=new AbortController();const my=ctl;$('#aiGo').hidden=true;$('#aiStop').hidden=false;$('#aiCopy').hidden=true;$('#follow').hidden=true;$('#out').innerHTML='';$('#chat').innerHTML='';S.turns=[];
- setState('Claude 正在观象推演，通常需要半分钟左右…',true);spinRate(5);DIM.setDrift(.22);
+ setState('AI 正在观象推演，通常需要半分钟左右…',true);spinRate(5);DIM.setDrift(.22);
  const prompt=(R.alt?R.rules+'\n\n【资料】\n'+R.plate+(R.kind==='face'?(opts.images?'\n照片：已附上一张面部照片，请依照片观察。':'\n照片：没有照片，只依文字描述。'):''):RULES+'\n\n【卦盘】\n'+plate(R))+langLine();
  try{
   const {text}=await sample(prompt,{...opts,signal:my.signal,cache:false,onText:({text})=>{setState('正在落笔…',true);showAI(text);}});
@@ -929,7 +849,7 @@ function buildBazi(inp,q,cat){
  P.push(`当前：${cy}年${ln?'，流年'+ln:''}${now?'，正行'+now.gz+'大运':''}`);
  P.push(askLine(q,cat));
  return{alt:true,kind:'bazi',title:`八字 ${cols.map(c=>c?c.gz:'□□').join(' ')}`,meta:`${birthLine(b)} · 农历 ${lunarTxt} · 属${lu.getYearShengXiao()}`,plate:P.join('\n'),rules:RULE_BAZI,
-  ready:'命盘已排好。按下按钮，Claude 会看日主强弱、格局喜忌和大运流年，再回答你关心的事。',
+  ready:'命盘已排好。按下按钮，AI 会看日主强弱、格局喜忌和大运流年，再回答你关心的事。',
   draw(box){
    const W=el('div','bz');const L=el('div','card');L.append(el('h3','','四柱'));
    const g=el('div','pillars');const cell=(t,c)=>{const x=el('div',c||'',t);g.append(x);return x;};
@@ -990,7 +910,7 @@ async function buildZiwei(inp,q,cat){
  pals.forEach(p=>P.push(`${p.name}（${p.gz}）${p.body?'［身宫］':''}：主星 ${p.major.length?p.major.map(starTxt).join(' '):'无（借对宫）'}；辅星 ${p.minor.map(starTxt).join(' ')||'—'}；杂曜 ${p.adj.join(' ')||'—'}；大限 ${p.dec?p.dec[0]+'-'+p.dec[1]+'岁':''}`));
  P.push(`当前：${cy}年，虚岁约 ${age}${now?'，行'+now.name+'大限（'+now.dec[0]+'-'+now.dec[1]+'岁）':''}`);P.push(askLine(q,cat));
  return{alt:true,kind:'ziwei',title:`紫微斗数 · 命宫${A.earthlyBranchOfSoulPalace} · ${A.fiveElementsClass}`,meta:`${birthLine(b)} · 农历 ${A.lunarDate} ${A.time} · ${A.fiveElementsClass}`,plate:P.join('\n'),rules:RULE_ZW,
-  ready:'命盘已排好。按下按钮，Claude 会看命身宫、三方四正与四化，再回答你关心的事。',
+  ready:'命盘已排好。按下按钮，AI 会看命身宫、三方四正与四化，再回答你关心的事。',
   draw(box){
    const sc=el('div','zwsc');const G=el('div','zw');
    pals.forEach(p=>{const pos=ZW_GRID[p.br];if(!pos)return;const c=el('div','zc'+(p.name==='命宫'?' ming':'')+(p===now?' now':''));c.style.gridArea=`${pos[0]+1}/${pos[1]+1}`;
@@ -1057,7 +977,7 @@ async function buildQimen(inp,q,cat){
  if(pats.length)P.push('程序判出的格局：'+pats.slice(0,14).map(x=>`${s2(x.格)}(${s2(x.吉凶)}${x.宮?'，'+s2(x.宮)+'宫':''})`).join('；'));
  P.push(askLine(q,cat));
  return{alt:true,kind:'qimen',title:`奇门 ${ju}`,meta:`${sz} · ${ju} · ${zf}`,plate:P.join('\n'),rules:RULE_QM,
-  ready:'奇门盘已排好。按下按钮，Claude 会按你问的事取用神，看落宫的星、门、神与格局。',
+  ready:'奇门盘已排好。按下按钮，AI 会按你问的事取用神，看落宫的星、门、神与格局。',
   draw(box){
    const W=el('div','bz');const L=el('div','card');L.append(el('h3','',`九宫盘`));L.querySelector('h3').append(el('small','','上南下北'));
    const N=el('div','nine qm');
@@ -1126,7 +1046,7 @@ function buildFs(inp,q,cat){
  if(mk)P.push(`宅主：${inp.sex}，${inp.by}年生，命卦${mk}，属${m4}，${match}；本命四吉方：${Object.keys(DIR8).filter(t=>YOU[mY[t]][0]==='吉').map(t=>DIR8[t]+'('+mY[t]+')').join(' ')}`);
  P.push(askLine(q,cat));
  return{alt:true,kind:'fs',title:`八宅 · 坐${DIR8[inp.sit]} ${inp.sit}宅`,meta:`${inp.sit}宅 · ${g4}${mk?' · 宅主命卦'+mk+'，'+match:''}`,plate:P.join('\n'),rules:RULE_FS,
-  ready:'宅盘已排好。按下按钮，Claude 会结合大门、户型与宅主命卦，给出布局上的建议。',
+  ready:'宅盘已排好。按下按钮，AI 会结合大门、户型与宅主命卦，给出布局上的建议。',
   draw(box){
    const W=el('div','bz');const L=el('div','card');L.append(el('h3','','八方游年'));L.querySelector('h3').append(el('small','','上南下北'));
    const N=el('div','nine fs');
@@ -1198,7 +1118,7 @@ function buildXk(inp,q,cat){
  SEQ.slice().sort((a,b)=>a-b).forEach(l=>P.push(`${LUO_DIR[l]}${l===5?'':'（'+LUO_T[l]+'）'}：运${yp[l]} 山${sp[l]} 向${fp[l]}，流年${lp[l]}`));
  if(inp.note)P.push(`户型与情况：${inp.note}`);P.push(askLine(q,cat));
  return{alt:true,kind:'xk',title,meta:`${title} · 现行${CN9[nowYun]}运 · ${ly}年流年${CN9[lc]}入中${ge?' · '+ge:''}`,plate:P.join('\n'),rules:RULE_XK,
-  ready:'飞星盘已排好。按下按钮，Claude 会看山向星的旺衰组合与今年流年，指出宜用和该化解的方位。',
+  ready:'飞星盘已排好。按下按钮，AI 会看山向星的旺衰组合与今年流年，指出宜用和该化解的方位。',
   draw(box){
    const W=el('div','bz');const L=el('div','card');L.append(el('h3','','飞星盘'));L.querySelector('h3').append(el('small','','上南下北 · 左上山星 右上向星 下方运星'));
    const N=el('div','nine xk');const LG=[4,9,2,3,5,7,8,1,6];
@@ -1245,7 +1165,7 @@ function buildCz(inp,q,cat){
  let gz='';if(window.Solar){try{const l=Solar.fromDate(new Date(inp.ts)).getLunar();gz=`${l.getYearInGanZhiExact()}年 ${l.getMonthInGanZhiExact()}月 ${l.getDayInGanZhi()}日 ${l.getTimeInGanZhi()}时`;}catch(e){}}
  const P=[`所测之字：「${inp.ch}」`,`起字时间：${new Date(inp.ts).toLocaleString('zh-CN',{hour12:false})}${gz?'（'+gz+'）':''}`];if(inp.ctx)P.push(`起字情境：${inp.ctx}`);P.push(askLine(q,cat));
  return{alt:true,kind:'cezi',title:`测字「${inp.ch}」`,meta:`${new Date(inp.ts).toLocaleString('zh-CN',{hour12:false})}${gz?' · '+gz:''}`,plate:P.join('\n'),rules:RULE_CZ,
-  ready:'字已写下。按下按钮，Claude 会拆字、看字理，再结合起字的时辰回答你的问题。',
+  ready:'字已写下。按下按钮，AI 会拆字、看字理，再结合起字的时辰回答你的问题。',
   draw(box){
    const W=el('div','bz');const L=el('div','card czcard');
    const sq=el('div','czsq');sq.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="1" y="1" width="98" height="98" fill="none" stroke="#e5493b" stroke-width="1.2"/><path d="M1 50H99M50 1V99M1 1L99 99M99 1L1 99" stroke="#e5493b55" stroke-width=".6" stroke-dasharray="2 2"/></svg>';
@@ -1280,7 +1200,7 @@ function faceForm(box){
  const prev=el('div','fprev');if(FACE.cv)prev.append(FACE.cv);
  f.onchange=async()=>{const file=f.files&&f.files[0];if(!file)return;$('#altErr').textContent='';try{await loadFace(file);prev.innerHTML='';prev.append(FACE.cv);}catch(e){$('#altErr').textContent='这张图片读不出来，请换一张 JPG 或 PNG 照片。';}};
  box.append(fld('正面照片（可不传）',f,'fcFile'),prev);
- box.append(el('p','note','照片只在你按下“请 Claude 解读”时随请求发给 Claude，不会存进本页的历史记录。'));
+ box.append(el('p','note','照片只在你按下“请 AI 解读”时随请求发给 AI，不会存进本页的历史记录。'));
  const r=el('div','frow');const a=inpt('number','fcAge',FACE.age,{min:'1',max:'120',inputmode:'numeric',placeholder:'例如 32'});a.oninput=()=>FACE.age=a.value;
  r.append(fld('性别',segt('fcSex',['男','女'],FACE.sex,v=>FACE.sex=v)),fld('年龄',a,'fcAge'));box.append(r);
  const d=el('textarea','inp');d.id='fcDesc';d.maxLength=300;d.placeholder='没有照片时可以用文字描述，例如：额头宽阔，眉毛浓而平，鼻梁高直，下巴圆润';d.value=FACE.desc;d.oninput=()=>FACE.desc=d.value;d.style.minHeight='64px';box.append(fld('五官特征（可不填）',d,'fcDesc'));
@@ -1296,7 +1216,7 @@ function buildFace(inp,q,cat,fresh){
  const img=fresh&&inp.photo?FACE.blob:null;const cv=fresh&&inp.photo?FACE.cv:null;
  const P=[`来问的人：${inp.sex}${inp.age?'，'+inp.age+'岁':''}`];if(inp.desc)P.push(`自述五官特征：${inp.desc}`);P.push(askLine(q,cat));
  return{alt:true,kind:'face',title:`面相 · ${inp.sex}${inp.age?' '+inp.age+'岁':''}`,meta:`${inp.photo?(img?'附照片':'照片未保存，只依文字'):'无照片，依文字描述'}${inp.age?' · '+inp.age+'岁':''}`,plate:P.join('\n'),rules:RULE_FACE,img,
-  ready:img?'照片已备好。按下按钮，Claude 会看三停五官与气色，再回答你的问题。照片只用于这次解读。':'已备好。按下按钮，Claude 会依你的文字描述看相。',
+  ready:img?'照片已备好。按下按钮，AI 会看三停五官与气色，再回答你的问题。照片只用于这次解读。':'已备好。按下按钮，AI 会依你的文字描述看相。',
   draw(box){
    const W=el('div','bz');const L=el('div','card fcard');
    if(cv){const c2=document.createElement('canvas');c2.width=cv.width;c2.height=cv.height;c2.getContext('2d').drawImage(cv,0,0);c2.className='fcv';c2.setAttribute('role','img');c2.setAttribute('aria-label','所观之相');L.append(c2);}
@@ -1328,15 +1248,15 @@ const RULE_FACE=`你是一位懂传统相学（三停、五官、十二宫、气
 
 /* ---------- registry ---------- */
 const ALT={
- bazi:{n:'八字',h1:'四柱八字',lede:'填入出生的年月日时，万年历会排出四柱、十神、藏干与大运，再请 Claude 推演命局。',ql:'想问什么（可不填）',go:'排八字',form:b=>birthForm(b,false),read:()=>({b:readBirth(false),ts:Date.now()}),build:buildBazi},
- ziwei:{n:'紫微',h1:'紫微斗数',lede:'依出生时辰安十二宫、十四主星与四化，命盘由开源排盘库计算，再请 Claude 解盘。',ql:'想问什么（可不填）',go:'排紫微盘',form:b=>birthForm(b,true),read:()=>({b:readBirth(true),ts:Date.now()}),build:buildZiwei},
- qimen:{n:'奇门',h1:'奇门遁甲',lede:'以此刻或指定的时刻起局，排出天、地、人、神四盘，再请 Claude 依所问之事取用神论断。',ql:'所问之事',go:'起局',form:qimenForm,read:readQimen,build:buildQimen},
+ bazi:{n:'八字',h1:'四柱八字',lede:'填入出生的年月日时，万年历会排出四柱、十神、藏干与大运，再请 AI 推演命局。',ql:'想问什么（可不填）',go:'排八字',form:b=>birthForm(b,false),read:()=>({b:readBirth(false),ts:Date.now()}),build:buildBazi},
+ ziwei:{n:'紫微',h1:'紫微斗数',lede:'依出生时辰安十二宫、十四主星与四化，命盘由开源排盘库计算，再请 AI 解盘。',ql:'想问什么（可不填）',go:'排紫微盘',form:b=>birthForm(b,true),read:()=>({b:readBirth(true),ts:Date.now()}),build:buildZiwei},
+ qimen:{n:'奇门',h1:'奇门遁甲',lede:'以此刻或指定的时刻起局，排出天、地、人、神四盘，再请 AI 依所问之事取用神论断。',ql:'所问之事',go:'起局',form:qimenForm,read:readQimen,build:buildQimen},
  fs:{n:'八宅',h1:'八宅风水',lede:'按房屋坐向定宅卦，排出八方吉凶；填上宅主出生年份，还能看宅与命是否相配。',ql:'想了解什么（可不填）',go:'排宅盘',form:fsForm,read:readFs,build:buildFs},
  xk:{n:'玄空',h1:'玄空飞星',lede:'按坐山与建成年份排出运盘、山星、向星，再叠上今年的流年飞星。',ql:'想了解什么（可不填）',go:'排飞星盘',form:xkForm,read:readXk,build:buildXk},
  cezi:{n:'测字',h1:'一字测事',lede:'心里想着所问之事，写下脑中浮现的第一个字。',ql:'所问之事',go:'测字',form:czForm,read:readCz,build:buildCz},
  face:{n:'面相',h1:'观人面相',lede:'上传一张正面、光线均匀的照片，或用文字描述五官特征。',ql:'想问什么（可不填）',go:'开始观相',form:faceForm,read:readFace,build:buildFace},
 };
-const YJ={n:'周易',h1:'心诚则灵',lede:'先静一静，把想问的事写下来，一事一问。再选一种方式起卦，卦成之后可请 Claude 结合经文为你解读。',ql:'所问之事'};
+const YJ={n:'周易',h1:'心诚则灵',lede:'先静一静，把想问的事写下来，一事一问。再选一种方式起卦，卦成之后可请 AI 结合经文为你解读。',ql:'所问之事'};
 S.school='yj';
 function setSchool(k){
  const was=S.school;S.school=k;if(was&&was!==k)DIM.jump(null,{glitch:true});const M=k==='yj'?YJ:ALT[k];
@@ -1349,7 +1269,7 @@ function render2(R){
  cur=R;$('#res').hidden=true;$('#res2').hidden=false;
  $('#r2tag').textContent=ALT[R.kind].h1;$('#r2q').textContent=R.q?`问：${R.q}`:R.title;$('#r2meta').textContent=R.meta;
  const b=$('#r2body');b.innerHTML='';R.draw(b);
- $('#aiH').firstChild.textContent='AI 解读';$('#aiSub').textContent='由 Claude 依排好的盘推演';
+ $('#aiH').firstChild.textContent='AI 解读';$('#aiSub').textContent='由 AI 依排好的盘推演';
  resetAI();setState(R.ready);
  if(R.ai){showAI(R.ai,true);S.turns=R.turns||[];renderChat();}
 }
