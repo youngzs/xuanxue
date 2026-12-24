@@ -1,5 +1,6 @@
 {
   "framework": null,
+  "fluid": true,
   "installCommand": "echo skip",
   "buildCommand": "sh vercel-build.sh",
   "outputDirectory": "site",
